@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS News - Все новости о возвращении BTS в 2025</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bts-purple: #6f42c1;
+            --bts-purple-dark: #5a32a3;
+            --bts-purple-light: #8c68d9;
+            --bts-pink: #e1348f;
+            --bts-pink-light: #f062ae;
+            --bts-lavender: #b19cd9;
+            --bts-gradient: linear-gradient(135deg, #6f42c1 0%, #8c68d9 30%, #b19cd9 70%, #e1348f 100%);
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f0ff;
+            color: #333;
+            padding-top: 56px;
+        }
+        
+        /* Фиксированная навигация */
+        .navbar {
+            box-shadow: 0 2px 15px rgba(106, 13, 173, 0.2);
+            background: linear-gradient(135deg, var(--bts-purple-dark) 0%, var(--bts-purple) 100%) !important;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: white !important;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .navbar-brand i {
+            color: var(--bts-pink-light);
+        }
+        
+        /* Цветовые классы */
+        .bts-bg-primary {
+            background-color: var(--bts-purple) !important;
+        }
+        .bts-bg-secondary {
+            background-color: var(--bts-pink) !important;
+        }
+        .bts-bg-gradient {
+            background: var(--bts-gradient) !important;
+        }
+        .bts-text-primary {
+            color: var(--bts-purple) !important;
+        }
+        .bts-text-secondary {
+            color: var(--bts-pink) !important;
+        }
+        .bts-border {
+            border-color: var(--bts-purple) !important;
+        }
+        
+        /* Бейджи */
+        .badge-purple {
+            background-color: var(--bts-purple) !important;
+            color: white;
+        }
+        .badge-pink {
+            background-color: var(--bts-pink) !important;
+            color: white;
+        }
+        .badge-lavender {
+            background-color: var(--bts-lavender) !important;
+            color: white;
+        }
+        .badge-gradient {
+            background: linear-gradient(45deg, var(--bts-purple), var(--bts-pink)) !important;
+            color: white;
+        }
+        
+        /* Основные секции */
+        .news-section {
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            color: var(--bts-purple);
+            border-bottom: 3px solid var(--bts-pink);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        .section-title::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -3px;
+            width: 100px;
+            height: 3px;
+            background: var(--bts-gradient);
+        }
+        
+        /* Карточки и посты */
+        .post-title {
+            color: var(--bts-purple-dark);
+            transition: color 0.3s;
+        }
+        .post-title:hover {
+            color: var(--bts-pink);
+        }
+        .post-item {
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            height: 100%;
+            border: 1px solid #e9e1ff;
+            border-radius: 12px;
+            background-color: white;
+        }
+        .post-item:hover {
+            box-shadow: 0 15px 30px rgba(111, 66, 193, 0.15) !important;
+            border-color: var(--bts-lavender);
+        }
+        
+        /* Изображения - ШАБЛОНЫ для картинок */
+.img-template {
+    background: linear-gradient(45deg, #f5f0ff, #e9e1ff);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bts-purple);
+    font-weight: bold;
+    text-align: center;
+    overflow: hidden;
+    border: 2px dashed var(--bts-lavender);
+}
+
+.img-template.large {
+    height: 300px;
+    font-size: 1.2rem;
+    width: 100%;
+}
+.img-template.medium {
+    height: 300px;
+    font-size: 1rem;
+    width: 100%;
+}
+.img-template.small {
+    height: 250px;
+    font-size: 0.9rem;
+    width: 100%;
+}
+.img-template.xsmall {
+    height: 250px;
+    font-size: 0.8rem;
+    width: 100%;
+}
+
+/* именно для картинки */
+.img-template img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* или cover */
+    object-position: center;
+}
+
+        
+        /* Члены группы */
+        .member-card {
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #f9f7ff 0%, #f0ebff 100%);
+            transition: all 0.3s;
+            border-left: 5px solid var(--bts-purple);
+            border-top: 1px solid #e9e1ff;
+        }
+        .member-card.returned {
+            border-left-color: var(--bts-purple);
+        }
+        .member-card.active {
+            border-left-color: var(--bts-pink);
+        }
+        .member-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(111, 66, 193, 0.1);
+        }
+        .member-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--bts-pink);
+            box-shadow: 0 5px 15px rgba(225, 52, 143, 0.3);
+        }
+        
+        /* Анимации */
+        .breaking-news {
+            animation: pulse 2s infinite;
+            border-left: 5px solid var(--bts-pink);
+            background: linear-gradient(135deg, #ffffff 0%, #f9f7ff 100%);
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(225, 52, 143, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(225, 52, 143, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(225, 52, 143, 0); }
+        }
+        
+        /* Таймлайн */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--bts-gradient);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -23px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: var(--bts-pink);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--bts-pink);
+        }
+        .timeline-item.completed::before {
+            background-color: var(--bts-purple);
+            box-shadow: 0 0 0 3px var(--bts-purple);
+        }
+        
+        /* Футер */
+        .footer {
+            background: linear-gradient(135deg, var(--bts-purple-dark) 0%, var(--bts-purple) 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+        
+        /* Кнопки */
+        .btn-bts {
+            background: linear-gradient(45deg, var(--bts-purple), var(--bts-pink));
+            color: white;
+            border: none;
+            transition: all 0.3s;
+        }
+        .btn-bts:hover {
+            box-shadow: 0 7px 15px rgba(111, 66, 193, 0.4);
+            color: white;
+        }
+        
+        /* Заголовок сайта */
+        .site-header {
+            background: var(--bts-gradient);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 5px 20px rgba(111, 66, 193, 0.3);
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .section-title::after {
+                width: 50px;
+            }
+        }
+        
+        /* Декоративные элементы */
+        .purple-glow {
+            box-shadow: 0 0 20px rgba(111, 66, 193, 0.2);
+        }
+        .pink-glow {
+            box-shadow: 0 0 20px rgba(225, 52, 143, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Фиксированная навигационная панель -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-star"></i> BTS NEWS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#"><i class="fas fa-home"></i> Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-users"></i> Участники</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-newspaper"></i> Новости</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-calendar-alt"></i> События</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-photo-video"></i> Медиа</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-store"></i> Магазин</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Заголовок сайта -->
+    <div class="site-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold">BTS NEWS</h1>
+            <p class="lead">Все самые свежие новости о возвращении BTS и их новых проектах в 2025 году</p>
+            <div class="mt-3">
+                <span class="badge badge-pink me-2">Эксклюзивы</span>
+                <span class="badge badge-lavender me-2">Фоторепортажи</span>
+                <span class="badge badge-purple">Интервью</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основная секция с новостями -->
+    <div class="container news-section">
+        <h2 class="section-title">ПОСЛЕДНИЕ НОВОСТИ</h2>
+        
+        <div class="row g-4">
+            <!-- Главная новость -->
+            <div class="col-lg-8">
+                <div class="p-4 rounded breaking-news purple-glow">
+                    <span class="badge badge-gradient mb-2"><i class="fas fa-bolt"></i> ГОРЯЧАЯ НОВОСТЬ</span>
+                    <span class="badge badge-pink mb-2"><i class="fas fa-users"></i> ВСЕ УЧАСТНИКИ</span>
+                    <h3 class="bts-text-primary fw-bold">BTS собрались в студии для записи нового альбома</h3>
+                    <p class="text-muted"><i class="far fa-calendar"></i> 24 декабря 2025 года</p>
+                    
+                    <!-- ШАБЛОН КАРТИНКИ 1: BTS в студии -->
+                    <div class="img-template large mb-3">
+                        <img src="pic/BTS_Studio_2025.webp" alt=" BTS в студии звукозаписи, работа над новым альбомом ">
+                    </div>
+                    
+                    <p>Впервые с момента завершения военной службы всех участников, BTS собрались в студии для совместной работы над новым групповым альбомом. По информации HYBE, запись уже идет полным ходом.</p>
+                    <p>"Это невероятное чувство - снова быть вместе в студии, - поделился RM. - У нас накопилось столько идей и энергии за время перерыва".</p>
+                    <p>Продюсеры отмечают, что новый альбом сочетает в себе классическое звучание BTS с новыми экспериментальными элементами. Релиз планируется на весну 2026 года.</p>
+                    
+                    <div class="mt-3">
+                        <span class="badge badge-purple me-2"><i class="fas fa-music"></i> Новый альбом</span>
+                        <span class="badge badge-pink me-2"><i class="fas fa-microphone"></i> Запись в студии</span>
+                        <span class="badge badge-lavender"><i class="fas fa-globe"></i> Мировое турне 2026</span>
+                    </div>
+                </div>
+                
+                <!-- Второстепенные новости -->
+                <div class="row g-4 mt-4">
+                    <div class="col-md-6">
+                        <div class="p-3 rounded post-item h-100">
+                            <span class="badge badge-purple mb-2"><i class="fas fa-film"></i> ДОКУМЕНТАЛЬНЫЙ ФИЛЬМ</span>
+                            <h5 class="post-title">"BTS: The Return" - эксклюзив на Weverse с 1 января</h5>
+                            <p class="text-muted small"><i class="far fa-calendar"></i> 23 декабря 2025</p>
+                            
+                            <!-- ШАБЛОН КАРТИНКИ 2: Кадр из документалки -->
+                            <div class="img-template medium mb-3">
+                                <img src="pic/BTS_Documentary_2025.jpg" alt=" Кадр из документального фильма BTS: The Return">
+                            </div>
+                            
+                            <p>Эксклюзивный документальный фильм о возвращении участников из армии будет доступен только на платформе Weverse с нового года.</p>
+                            <button class="btn btn-outline-purple btn-sm mt-2"><i class="fas fa-ticket-alt"></i> Подробнее</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded post-item h-100">
+                            <span class="badge badge-pink mb-2"><i class="fas fa-compact-disc"></i> СОЛЬНЫЙ РЕЛИЗ</span>
+                            <h5 class="post-title">Jimin анонсировал сольный сингл на январь 2026</h5>
+                            <p class="text-muted small"><i class="far fa-calendar"></i> 22 декабря 2025</p>
+                            
+                            <!-- ШАБЛОН КАРТИНКИ 3: Jimin в студии -->
+                            <div class="img-template medium mb-3">
+                                <img src="pic/Jimin_Studio_2025.jpg" alt=" Jimin работает над сольным синглом в студии"> 
+                            </div>
+                            
+                            <p>Парк Чимин завершил работу над своим первым сольным синглом после возвращения из армии. Премьера состоится в начале января.</p>
+                            <button class="btn btn-outline-pink btn-sm mt-2"><i class="fas fa-music"></i> Узнать первым</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Боковая панель - Статус участников -->
+            <div class="col-lg-4">
+                <div class="bg-white p-4 rounded purple-glow h-100">
+                    <h3 class="bts-text-primary mb-4"><i class="fas fa-user-check"></i> ВСЕ УЧАСТНИКИ ВЕРНУЛИСЬ</h3>
+                    <p class="text-muted small"><i class="far fa-clock"></i> Последнее обновление: декабрь 2025</p>
+                    
+                    <!-- Краткая статистика -->
+                    <div class="alert alert-purple text-center mb-4" style="background-color: rgba(111, 66, 193, 0.1); border-color: var(--bts-lavender);">
+                        <h4 class="bts-text-primary"><i class="fas fa-trophy"></i> Все 7 участников завершили службу!</h4>
+                        <p class="mb-0">Последним вернулся Чонгук 15 октября 2025</p>
+                    </div>
+                    
+                    <!-- Мини-профили участников -->
+                    <div class="row g-2 mb-4">
+                        <div class="col-6">
+                            <div class="member-card text-center p-2">
+                                <div class="member-name">RM</div>
+                                <div class="small text-muted">Лидер</div>
+                                <span class="badge badge-purple small">Вернулся</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="member-card text-center p-2">
+                                <div class="member-name">Jin</div>
+                                <div class="small text-muted">Вокалист</div>
+                                <span class="badge badge-purple small">Вернулся</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="member-card text-center p-2">
+                                <div class="member-name">SUGA</div>
+                                <div class="small text-muted">Рэпер</div>
+                                <span class="badge badge-purple small">Вернулся</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="member-card text-center p-2">
+                                <div class="member-name">j-hope</div>
+                                <div class="small text-muted">Танцор</div>
+                                <span class="badge badge-purple small">Вернулся</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="member-card text-center p-2">
+                                <div class="member-name">Jimin</div>
+                                <div class="small text-muted">Вокалист</div>
+                                <span class="badge badge-purple small">Вернулся</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="member-card text-center p-2">
+                                <div class="member-name">V</div>
+                                <div class="small text-muted">Вокалист</div>
+                                <span class="badge badge-purple small">Вернулся</span>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="member-card active text-center p-2">
+                                <div class="member-name">Jung Kook</div>
+                                <div class="small text-muted">Вокалист</div>
+                                <span class="badge badge-pink small">Вернулся последним</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Предстоящие события -->
+                    <div class="card border-purple">
+                        <div class="card-header bts-bg-primary text-white">
+                            <i class="fas fa-calendar-star"></i> Ближайшие события
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2"><i class="fas fa-circle bts-text-primary me-2"></i> <strong>1 янв 2026:</strong> Фильм "BTS: The Return"</li>
+                                <li class="mb-2"><i class="fas fa-circle bts-text-primary me-2"></i> <strong>10 янв 2026:</strong> Сингл Jimin</li>
+                                <li class="mb-2"><i class="fas fa-circle bts-text-primary me-2"></i> <strong>15 янв 2026:</strong> Анонс планов на год</li>
+                                <li><i class="fas fa-circle bts-text-primary me-2"></i> <strong>Март 2026:</strong> Начало мирового турне</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Дополнительные новости -->
+    <div class="container mt-5">
+        <h3 class="section-title"><i class="far fa-newspaper"></i> ДРУГИЕ НОВОСТИ</h3>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 post-item">
+                    <div class="card-body">
+                        <span class="badge badge-lavender mb-2"><i class="fas fa-chart-line"></i> ЧАРТЫ</span>
+                        <h5 class="card-title">Альбом SUGA бьет рекорды в Billboard</h5>
+                        <p class="card-text">"D-DAY" установил новый рекорд для корейских сольных артистов в Billboard 200.</p>
+                        
+                        <div class="img-template xsmall mb-3 mt-2">
+                            <img src="pic/suga_billboard.jpg" alt="SUGA с наградой Billboard ">
+                        </div>
+                        
+                        <a href="#" class="btn btn-outline-purple btn-sm">Смотреть чарты</a>
+                    </div>
+                    <div class="card-footer text-muted small">
+                        <i class="far fa-clock"></i> 20 декабря 2025
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 post-item">
+                    <div class="card-body">
+                        <span class="badge badge-pink mb-2"><i class="fas fa-hands-helping"></i> БЛАГОТВОРИТЕЛЬНОСТЬ</span>
+                        <h5 class="card-title">BTS Foundation собрала 5 млн долларов</h5>
+                        <p class="card-text">Средства пойдут на поддержку музыкального образования по всему миру.</p>
+                        
+                        <div class="img-template xsmall mb-3 mt-2">
+                            <img src="pic/bts_foundation.jpg" alt="Вручение чека фонду BTS "> 
+                        </div>
+                        
+                        <a href="#" class="btn btn-outline-pink btn-sm">Подробнее</a>
+                    </div>
+                    <div class="card-footer text-muted small">
+                        <i class="far fa-clock"></i> 18 декабря 2025
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 post-item">
+                    <div class="card-body">
+                        <span class="badge badge-purple mb-2"><i class="fas fa-plane"></i> ТУРНЕ 2026</span>
+                        <h5 class="card-title">Даты турне объявлены</h5>
+                        <p class="card-text">BTS посетят 12 европейских городов в рамках мирового турне 2026 года.</p>
+                        
+                        <div class="img-template xsmall mb-3 mt-2">
+                            <img src="pic/bts_tour.jpg" alt=" Афиша европейского турне BTS ">
+                        </div>
+                        
+                        <a href="#" class="btn btn-outline-purple btn-sm">Даты концертов</a>
+                    </div>
+                    <div class="card-footer text-muted small">
+                        <i class="far fa-clock"></i> 15 декабря 2025
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4 class="fw-bold"><i class="fas fa-star"></i> BTS NEWS</h4>
+                    <p>Самые свежие и эксклюзивные новости о группе BTS. Возвращение, новые проекты, интервью и многое другое.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-youtube fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-tiktok fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Разделы</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none"><i class="fas fa-chevron-right me-1"></i> Новости</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none"><i class="fas fa-chevron-right me-1"></i> Участники</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none"><i class="fas fa-chevron-right me-1"></i> Дискография</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none"><i class="fas fa-chevron-right me-1"></i> Турне 2026</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none"><i class="fas fa-chevron-right me-1"></i> Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Подписка на новости</h5>
+                    <p>Получайте уведомления о новостях BTS первыми:</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Ваш email">
+                        <button class="btn btn-light bts-text-primary" type="button">Подписаться</button>
+                    </div>
+                    <p class="small mb-1">© 2025 BTS News. Все права защищены.</p>
+                    <p class="small">Фан-сайт, не связанный с HYBE или Big Hit Music.</p>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <p class="mb-0">BTS NEWS - Лучший источник информации о Bangtan Sonyeondan</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Интерактивность для страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Анимация для главной новости
+            const breakingNews = document.querySelector('.breaking-news');
+            if (breakingNews) {
+                setInterval(() => {
+                    breakingNews.classList.toggle('pink-glow');
+                }, 1500);
+            }
+            
+            // Подсветка активной навигации
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Клик по карточкам новостей
+            const postItems = document.querySelectorAll('.post-item');
+            postItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    if (!e.target.classList.contains('btn') && !e.target.closest('.btn')) {
+                        this.style.transform = 'scale(0.98)';
+                        setTimeout(() => {
+                            this.style.transform = '';
+                        }, 200);
+                        const title = this.querySelector('.card-title') || this.querySelector('.post-title');
+                        if (title) {
+                            alert('Открывается новость: ' + title.textContent);
+                        }
+                    }
+                });
+            });
+            
+            // Эффект для кнопок BTS
+            const btsButtons = document.querySelectorAll('.btn-bts');
+            btsButtons.forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    this.style.background = 'linear-gradient(45deg, var(--bts-pink), var(--bts-purple))';
+                });
+                btn.addEventListener('mouseleave', function() {
+                    this.style.background = 'linear-gradient(45deg, var(--bts-purple), var(--bts-pink))';
+                });
+            });
+            
+            // Динамическое обновление времени
+            function updateTime() {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('ru-RU', { 
+                    hour: '2-digit', 
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+                const dateString = now.toLocaleDateString('ru-RU', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                
+                const timeElement = document.querySelector('.current-time');
+                if (timeElement) {
+                    timeElement.innerHTML = `<i class="far fa-clock"></i> ${dateString} | ${timeString}`;
+                }
+            }
+            
+            // Создаем элемент времени, если его нет
+            if (!document.querySelector('.current-time')) {
+                const timeDiv = document.createElement('div');
+                timeDiv.className = 'current-time text-center mt-3 text-white-50';
+                document.querySelector('.footer .text-center').parentNode.insertBefore(timeDiv, document.querySelector('.footer .text-center'));
+                updateTime();
+                setInterval(updateTime, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
